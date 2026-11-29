@@ -1,26 +1,26 @@
 class Rho < Formula
   desc "Minimal agentic coding CLI harness in Rust"
   homepage "https://github.com/casonadams/rho"
-  version "0.17.0"
+  version "0.18.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/casonadams/rho/releases/download/v0.17.0/rho-0.17.0-aarch64-apple-darwin.tar.gz"
-      sha256 "5fa05a53d0b342f40e504b127f3e046dbd36ddefc2fb95214e30662676feb909"
+      url "https://github.com/casonadams/rho/releases/download/v0.18.0/rho-0.18.0-aarch64-apple-darwin.tar.gz"
+      sha256 "13d157330049227e1c3a887b80695faa1346cdda6fe0294ffeb83080a57f2246"
     else
-      url "https://github.com/casonadams/rho/releases/download/v0.17.0/rho-0.17.0-x86_64-apple-darwin.tar.gz"
-      sha256 "1da0ee95b96115ebf8df12c396dbbb84afa1a142b0d2dfc83372f63b67e58ffe"
+      url "https://github.com/casonadams/rho/releases/download/v0.18.0/rho-0.18.0-x86_64-apple-darwin.tar.gz"
+      sha256 "71b7c2aab1cc18908a936a400d5391406a9fdaaa555cb2aed5f48bbc52deaa8f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/casonadams/rho/releases/download/v0.17.0/rho-0.17.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "61df59cca2e349ab1afd34ccc371fe03071b8febc81b72eac34fd92b03b8c123"
+      url "https://github.com/casonadams/rho/releases/download/v0.18.0/rho-0.18.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "f69afa16f15caab094f38cb10cada8b610aebe18ed3af82c89cee1ee1b2e0369"
     else
-      url "https://github.com/casonadams/rho/releases/download/v0.17.0/rho-0.17.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1d04c0d3e9ba0ec55c877d41069fb4f560f93ceab362bac3cf9f7f4912056282"
+      url "https://github.com/casonadams/rho/releases/download/v0.18.0/rho-0.18.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d7b3d6c76021ac09c79f294b490352aa0aacb5c805d29f4adfb681084a514588"
     end
   end
 
