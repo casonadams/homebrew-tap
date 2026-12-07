@@ -3,8 +3,8 @@ require "shellwords"
 class Eave < Formula
   desc "Git-backed dotfile manager compatible with yadm repositories"
   homepage "https://github.com/casonadams/eave"
-  url "https://github.com/casonadams/eave/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "d56cd1afdfa652c4ce4028e38048dd3544dd969defe05ad326c6183b7b786749"
+  url "https://github.com/casonadams/eave/archive/refs/tags/v0.1.4.tar.gz"
+  sha256 "e16c09d0379860b8544f5a08451faf932456c65f6aa12f3f70c24404664d026a"
   license "MIT"
 
   depends_on "rust" => :build
