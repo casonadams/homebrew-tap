@@ -5,8 +5,7 @@ require "rubygems/version"
 
 formula_path = "Formula/eave.rb"
 formula = File.read(formula_path)
-release = JSON.parse(URI.open("https://api.github.com/repos/casonadams/eave/releases/latest",
-                              "User-Agent" => "homebrew-tap-eave-updater").read)
+release = JSON.parse($stdin.read)
 tag = release.fetch("tag_name")
 version_pattern = /(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)/
 abort "Latest release is not a stable version" unless tag.match?(/\Av#{version_pattern}\z/) &&
@@ -26,10 +25,11 @@ end
 archive_url = "https://codeload.github.com/casonadams/eave/tar.gz/refs/tags/#{tag}"
 checksum = URI.open(archive_url, "User-Agent" => "homebrew-tap-eave-updater") do |archive|
   digest = Digest::SHA256.new
-  digest.update(chunk) while (chunk = archive.read(64 * 1024))
+  while (chunk = archive.read(64 * 1024))
+    digest.update(chunk)
+  end
   digest.hexdigest
 end
-abort "Invalid source checksum" unless checksum.match?(/\A[0-9a-f]{64}\z/)
 formula.sub!(url_pattern, "  url \"https://github.com/casonadams/eave/archive/refs/tags/#{tag}.tar.gz\"")
 formula.sub!(checksum_pattern, "  sha256 \"#{checksum}\"")
 File.write(formula_path, formula)
