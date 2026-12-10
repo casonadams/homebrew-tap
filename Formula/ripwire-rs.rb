@@ -1,26 +1,26 @@
 class RipwireRs < Formula
   desc "High-throughput agent context router and deterministic static analysis engine"
   homepage "https://github.com/casonadams/ripwire-rs"
-  version "0.7.3"
+  version "0.7.5"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.3/ripwire-rs-0.7.3-aarch64-apple-darwin.tar.gz"
-      sha256 "b2818e49a69faed46a1ff61e643683e6115591ffab090eb66a00de9c4cb72b1e"
+      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.5/ripwire-rs-0.7.5-aarch64-apple-darwin.tar.gz"
+      sha256 "8640f9f4e7dc9fa12555ab06a62bbd85e5b58afe521b4c3047bb5e227f79817b"
     else
-      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.3/ripwire-rs-0.7.3-x86_64-apple-darwin.tar.gz"
-      sha256 "bde80cbe6fa5b03c91a2b3b62efc13c8c23a6f05362dc17e4edf53f321b202bd"
+      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.5/ripwire-rs-0.7.5-x86_64-apple-darwin.tar.gz"
+      sha256 "ab93589071569bed789d813fcd2ef0ea4074eb36e900723f39b237ce0a3febe5"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.3/ripwire-rs-0.7.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e24b6ef05e2256d35e3618dc67924b8f7e8160feb6ca0f63affe4aa590d33381"
+      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.5/ripwire-rs-0.7.5-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "a36b902e079e281748b78ebd542aa2c99447a6f5388dda543d8e2d1e00e776a8"
     else
-      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.3/ripwire-rs-0.7.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "f7a805943c88712692e846ad596c55b608fbc00029ea3cb1105fdb7f361d73fc"
+      url "https://github.com/casonadams/ripwire-rs/releases/download/v0.7.5/ripwire-rs-0.7.5-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "44addb4d847d5c939a89d795e5e799d873138ed4eef6a8ee46092cc15f9af3af"
     end
   end
 
