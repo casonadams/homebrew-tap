@@ -192,10 +192,11 @@ jobs:
 
       - name: Fetch latest mpx release
         id: release
+        env:
+          TAG: ${{ github.event.client_payload.tag }}
         run: |
-          TAG="${{ github.event.client_payload.tag }}"
           if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
-            RELEASE_JSON=$(curl -sL https://api.github.com/repos/casonadams/mpx/releases/latest)
+            RELEASE_JSON=$(curl -fsSL --retry 3 https://api.github.com/repos/casonadams/mpx/releases/latest)
             TAG=$(echo "$RELEASE_JSON" | jq -r .tag_name)
           fi
           if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
@@ -204,17 +205,33 @@ jobs:
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
-          curl -sL "https://github.com/casonadams/mpx/releases/download/${TAG}/SHA256SUMS" -o SHA256SUMS
+          curl -fsSL --retry 3 "https://github.com/casonadams/mpx/releases/download/${TAG}/SHA256SUMS" -o SHA256SUMS
 
       - name: Generate formula
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
-          TAG="${{ steps.release.outputs.tag }}"
-          VERSION="${{ steps.release.outputs.version }}"
+          set -euo pipefail
+          # The server, workspace and portable packages share the same target suffix.
+          cli_checksum() {
+            local archive="mpx-${VERSION}-$1.tar.gz"
+            awk -v archive="$archive" '
+              $2 == archive { count++; digest = $1; if (NF != 2) invalid = 1 }
+              END {
+                if (count != 1 || invalid || length(digest) != 64 || digest !~ /^[[:xdigit:]]+$/) {
+                  print "Expected one SHA-256 checksum for " archive > "/dev/stderr"
+                  exit 1
+                }
+                print digest
+              }
+            ' SHA256SUMS
+          }
 
-          AARCH64_DARWIN_SHA=$(grep "mpx-.*-aarch64-apple-darwin\.tar\.gz" SHA256SUMS | awk '{print $1}')
-          X86_64_DARWIN_SHA=$(grep "mpx-.*-x86_64-apple-darwin\.tar\.gz" SHA256SUMS | awk '{print $1}')
-          AARCH64_LINUX_SHA=$(grep "mpx-.*-aarch64-unknown-linux-gnu\.tar\.gz" SHA256SUMS | awk '{print $1}')
-          X86_64_LINUX_SHA=$(grep "mpx-.*-x86_64-unknown-linux-gnu\.tar\.gz" SHA256SUMS | awk '{print $1}')
+          AARCH64_DARWIN_SHA=$(cli_checksum aarch64-apple-darwin)
+          X86_64_DARWIN_SHA=$(cli_checksum x86_64-apple-darwin)
+          AARCH64_LINUX_SHA=$(cli_checksum aarch64-unknown-linux-gnu)
+          X86_64_LINUX_SHA=$(cli_checksum x86_64-unknown-linux-gnu)
 
           mkdir -p Formula
           cat << FORMULA | sed 's/^          //' > Formula/mpx.rb
@@ -225,20 +242,24 @@ jobs:
             license "Apache-2.0"
 
             on_macos do
-              if Hardware::CPU.arm?
+              on_arm do
                 url "https://github.com/casonadams/mpx/releases/download/${TAG}/mpx-${VERSION}-aarch64-apple-darwin.tar.gz"
                 sha256 "${AARCH64_DARWIN_SHA}"
-              else
+              end
+
+              on_intel do
                 url "https://github.com/casonadams/mpx/releases/download/${TAG}/mpx-${VERSION}-x86_64-apple-darwin.tar.gz"
                 sha256 "${X86_64_DARWIN_SHA}"
               end
             end
 
             on_linux do
-              if Hardware::CPU.arm?
+              on_arm do
                 url "https://github.com/casonadams/mpx/releases/download/${TAG}/mpx-${VERSION}-aarch64-unknown-linux-gnu.tar.gz"
                 sha256 "${AARCH64_LINUX_SHA}"
-              else
+              end
+
+              on_intel do
                 url "https://github.com/casonadams/mpx/releases/download/${TAG}/mpx-${VERSION}-x86_64-unknown-linux-gnu.tar.gz"
                 sha256 "${X86_64_LINUX_SHA}"
               end
@@ -257,6 +278,8 @@ jobs:
           rm -f SHA256SUMS
 
       - name: Commit and push
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -264,7 +287,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Formula is already up to date"
           else
-            git commit -m "chore: update mpx formula to ${{ steps.release.outputs.tag }}"
+            git commit -m "chore: update mpx formula to $TAG"
             git push
           fi
 
