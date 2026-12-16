@@ -1,30 +1,30 @@
 class Mpx < Formula
   desc "Simple, performant process and stream multiplexer in Rust"
   homepage "https://github.com/casonadams/mpx"
-  version "0.5.0"
+  version "0.6.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/casonadams/mpx/releases/download/v0.5.0/mpx-0.5.0-aarch64-apple-darwin.tar.gz"
-      sha256 "2a182314a57680141271ddfcc926b6c9b8891b8affe6ae1c51e637e4e06cf6d4"
+      url "https://github.com/casonadams/mpx/releases/download/v0.6.0/mpx-0.6.0-aarch64-apple-darwin.tar.gz"
+      sha256 "f1aae5ec7afbe00c6cc407cee483cd1b9b0d8c23e20eeb46d87aba040abb10c0"
     end
 
     on_intel do
-      url "https://github.com/casonadams/mpx/releases/download/v0.5.0/mpx-0.5.0-x86_64-apple-darwin.tar.gz"
-      sha256 "7acbf63a50634e8bb92dcfe53b5676c111cc2ce50d266f97f673748ea9be1dc6"
+      url "https://github.com/casonadams/mpx/releases/download/v0.6.0/mpx-0.6.0-x86_64-apple-darwin.tar.gz"
+      sha256 "4c573797fbd0b476e031e18657e88316f551a760b924e42cef60f6eac178e588"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/casonadams/mpx/releases/download/v0.5.0/mpx-0.5.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "43d810b1b3c778b373003c5d7b3004bb8140a46bf21fb965d44db3d2a8aa0da8"
+      url "https://github.com/casonadams/mpx/releases/download/v0.6.0/mpx-0.6.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "b15963738b6569bd2055bebc046e92f7c160ccd00ad3a331bbe6184c99c3fd3d"
     end
 
     on_intel do
-      url "https://github.com/casonadams/mpx/releases/download/v0.5.0/mpx-0.5.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "76909f7fec7f02adc33214ddd8a209cbe64d3d904d68a12d1083f4aa527e120c"
+      url "https://github.com/casonadams/mpx/releases/download/v0.6.0/mpx-0.6.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0cf23d2409f4966684cbf8a14cb1486ba143ad0995cbfc570e84ced284ce83f3"
     end
   end
 
